@@ -1,0 +1,26 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "odoo-mcp-server"
+version = "0.1.0"
+description = "MCP server that lets AI assistants query and operate Odoo safely."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "mcp>=2.3,<3",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[project.scripts]
+odoo-mcp-server = "odoo_mcp_server.server:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/odoo_mcp_server"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
