@@ -1,6 +1,6 @@
 # Odoo MCP Server
 
-**Ask Claude about your Odoo data in plain language, safely.**
+**Ask Claude, or any MCP-compatible AI, about your Odoo data in plain language, safely.**
 
 [![Python](https://img.shields.io/badge/python-3.10%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/)
 [![Odoo](https://img.shields.io/badge/Odoo-17%20%7C%2018-714B67?logo=odoo&logoColor=white)](https://www.odoo.com/)
@@ -108,6 +108,22 @@ On Windows the command path is `C:\full\path\to\.venv\Scripts\odoo-mcp-server.ex
 }
 ```
 
+### Other AI clients (not only Claude)
+
+MCP is an open standard, so the server is not tied to Claude. It runs locally over **stdio** and works with any MCP client that supports local servers, with whatever model that client uses:
+
+| Client | Where to configure |
+|---|---|
+| Claude Code / Claude Desktop | See above (tested ✅) |
+| Cursor | `.cursor/mcp.json` or Settings → MCP (same JSON as Claude Desktop) |
+| VS Code (GitHub Copilot, agent mode) | `.vscode/mcp.json`, under `"servers"` with `"type": "stdio"` |
+| Gemini CLI | `~/.gemini/settings.json`, under `"mcpServers"` |
+| Windsurf, Cline, Zed and others | Each client's MCP settings |
+
+The configuration is always the same: the **command** (path to `odoo-mcp-server`) plus the **`ODOO_*` environment variables**. Development and testing were done with Claude Code; other clients follow the same protocol.
+
+> **Web apps that only accept remote MCP servers** (over HTTP) are not supported yet. That needs an HTTP mode with authentication, which is on the roadmap.
+
 ## What you can ask
 
 Real answers from Claude against the demo database:
@@ -196,6 +212,7 @@ python scripts/smoke_test.py    # end-to-end, needs the demo Odoo and ODOO_* var
 - [ ] Odoo 19 support (new JSON-2 external API)
 - [ ] MCP resources for common reports (open invoices, sales pipeline)
 - [ ] Confirmation step before writes
+- [ ] Remote mode (streamable HTTP) with authentication, for web clients
 - [ ] Publish to PyPI (`pip install odoo-mcp-server`)
 
 ## License
@@ -206,7 +223,7 @@ python scripts/smoke_test.py    # end-to-end, needs the demo Odoo and ODOO_* var
 
 ## 🇧🇷 Português
 
-**Pergunte ao Claude sobre os dados do seu Odoo em linguagem natural, com segurança.**
+**Pergunte ao Claude, ou a qualquer IA compatível com MCP, sobre os dados do seu Odoo em linguagem natural, com segurança.**
 
 ### Por quê
 
@@ -231,6 +248,12 @@ As permissões do próprio Odoo continuam valendo: o servidor só enxerga o que 
 1. **Odoo de demonstração (opcional):** rode `docker compose up -d` e depois `python scripts/setup_demo.py`. Entre em http://127.0.0.1:8069 (`admin` / `admin`) e crie uma chave de API em *Preferências → Segurança da conta*.
 2. **Instale:** crie um ambiente virtual e rode `pip install -e .`.
 3. **Conecte ao Claude:** use o comando `claude mcp add` ou a configuração do Claude Desktop da seção [Quick start](#quick-start).
+
+### Funciona com outras IAs?
+
+Sim. O MCP é um padrão aberto, então o servidor não depende do Claude. Ele roda localmente e funciona em qualquer aplicativo com suporte a servidores MCP locais, com o modelo que o aplicativo usar: Claude Code, Claude Desktop, Cursor, VS Code (GitHub Copilot), Gemini CLI, Windsurf, Cline e outros. A configuração é sempre a mesma: o caminho do `odoo-mcp-server` e as variáveis `ODOO_*`. Os testes foram feitos com o Claude Code.
+
+Aplicativos web que só aceitam servidores MCP remotos (via HTTP) ainda não são suportados. Para isso, o servidor precisa de um modo HTTP com autenticação, que está no roadmap.
 
 ### Exemplos de perguntas
 
