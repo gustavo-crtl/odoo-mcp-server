@@ -215,6 +215,10 @@ python scripts/smoke_test.py    # end-to-end, needs the demo Odoo and ODOO_* var
 - [ ] Remote mode (streamable HTTP) with authentication, for web clients
 - [ ] Publish to PyPI (`pip install odoo-mcp-server`)
 
+## Disclaimer
+
+Independent project, not affiliated with or endorsed by Odoo S.A. or Anthropic. Odoo is a trademark of Odoo S.A.; Claude is a trademark of Anthropic. The demo database uses fictitious data.
+
 ## License
 
 [MIT](LICENSE)
@@ -261,5 +265,9 @@ Aplicativos web que só aceitam servidores MCP remotos (via HTTP) ainda não sã
 - *"Liste as faturas de clientes vencidas e não pagas."*
 - *"Quem são os 5 maiores clientes em vendas confirmadas?"*
 - *"Quantos orçamentos ainda estão em rascunho?"*
+
+### Aviso
+
+Projeto independente, sem vínculo com a Odoo S.A. nem com a Anthropic. Odoo é marca da Odoo S.A.; Claude é marca da Anthropic. O banco de demonstração usa dados fictícios.
 
 As tabelas de ferramentas, configuração e problemas comuns ficam na versão em inglês acima. Os nomes técnicos são os mesmos.
